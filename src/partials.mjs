@@ -141,7 +141,6 @@ export function head({ title, desc, path = "index.html", preload = false, schema
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231F5A32'/%3E%3Cpath d='M5 22 12 12l4 5 3-3 8 8Z' fill='%23F6F4EE'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap">
 ${preload ? `<link rel="preload" as="image" href="images/hero-wide.webp" media="(min-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/hero-mobile.webp" media="(max-width: 767.98px)" fetchpriority="high">` : ""}
@@ -152,7 +151,7 @@ ${preload ? `<link rel="preload" as="image" href="images/hero-wide.webp" media="
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!rm){d.classList.add("motion");}
   ${preload ? `try{if(!rm&&!sessionStorage.getItem("pk-intro")){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},2600);}}catch(e){}` : ""}
-  setTimeout(function(){if(!window.gsap){d.classList.remove("motion","intro");}},3500);})();
+  setTimeout(function(){if(!window.gsap){d.classList.remove("motion","intro");}},8000);})();
 </script>
 ${ld}
 </head>
@@ -272,10 +271,10 @@ export function footer() {
 }
 
 export function scripts({ motion = true } = {}) {
-  return `${motion ? `<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>` : ""}
+  return `${motion ? `<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>` : ""}
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/motion-v2.js" defer></script>
