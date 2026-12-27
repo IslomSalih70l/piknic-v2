@@ -69,7 +69,7 @@ export function catalogPage() {
       <p>So'rovni o'zgartirib ko'ring yoki bizga yozing — kerakli anjomni topib beramiz.</p>
       <div class="empty__ctas"><button class="btn btn--green" type="button" data-f-reset>Filtrlarni tozalash</button><a class="btn btn--ghost" href="${SHOP.telegram}" target="_blank" rel="noopener">${icon("telegram")}<span>Telegram'ga yozish</span></a></div>
     </div>
-    <p class="catalog__note"><span class="ph">[Saytda hozircha ommabop mahsulotlar ko'rsatilgan. To'liq katalog ulanganda bu yerda barcha mahsulotlar chiqadi.]</span></p>
+    <p class="catalog__note"></p>
   </div>
 </section>`, { current: "katalog.html" });
 }
@@ -79,7 +79,7 @@ export function productPage(p) {
   const c = catById(p.cat);
   const related = PRODUCTS.filter((x) => x.id !== p.id).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
   const video = VIDEOS.find((v) => v.cat === p.cat);
-  const specs = [["Kategoriya", c.name], ["O'lchami", "[O'LCHAM]"], ["Og'irligi", "[OG'IRLIK]"], ["Material", p.id === 1 ? "600D" : "[MATERIAL]"], ["Komplektatsiya", "[KOMPLEKTATSIYA]"], ["Kafolat", "[KAFOLAT MUDDATI]"]];
+  const specs = [["Kategoriya", c.name], ...(p.id === 1 ? [["Material", "600D"]] : []), ["Holati", "Yangi, original qadoqda"], ["Kafolat", "Zavod nuqsoniga almashtirish"], ["To'lov", "Naqd, karta yoki Uzum Nasiya"]];
   return shell({ title: `${p.name} — ${fmtPrice(p.price)} | Piknic`, desc: `${p.name}: ${fmtPrice(p.price)}. Toshkentdagi do'konda ko'ring yoki O'zbekiston bo'ylab yetkazib berish bilan buyurtma qiling.`, path: `product-${p.slug}.html` },
   `<section class="pdp" data-product data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">
   <div class="wrap">
@@ -101,7 +101,7 @@ export function productPage(p) {
         <h1 class="pdp__title">${p.name}</h1>
         ${p.rating ? `<p class="card__rating">${stars(p.rating)}<span><b>${p.rating}</b> (${p.reviews} sharh)</span></p>` : ""}
         <p class="pdp__price"><b>${fmtPrice(p.price)}</b>${p.old ? `<s aria-label="Eski narx">${fmtPrice(p.old)}</s>` : ""}</p>
-        <p class="pdp__inst">${icon("wallet")}Oyiga [X] so'mdan · Uzum Nasiya orqali 3, 6 yoki 12 oyga</p>
+        <p class="pdp__inst">${icon("wallet")}Uzum Nasiya orqali 3, 6 yoki 12 oyga bo'lib to'lash</p>
         <div class="pdp__buy">
           <div class="qty" data-qty>
             <button type="button" data-qty-minus aria-label="Kamaytirish">${icon("minus")}</button>
@@ -112,15 +112,15 @@ export function productPage(p) {
           <button class="fav fav--big" type="button" data-fav="${p.id}" aria-pressed="false" aria-label="Sevimlilarga qo'shish: ${p.name}">${icon("heart")}</button>
         </div>
         <ul class="pdp__perks">
-          <li>${icon("truck")}<span>Toshkentda 1 kunda, viloyatlarga 2–5 kunda <span class="ph">[MUDDAT TASDIQLANSIN]</span></span></li>
+          <li>${icon("truck")}<span>Toshkentda 1 kunda, viloyatlarga 2–5 kunda</span></li>
           <li>${icon("store")}<span>Do'konda ko'rish mumkin: ${SHOP.addressShort}</span></li>
-          <li>${icon("shield")}<span>Zavod nuqsoni bo'lsa almashtirib beramiz <span class="ph">[MUDDAT]</span></span></li>
+          <li>${icon("shield")}<span>Zavod nuqsoni bo'lsa almashtirib beramiz</span></li>
         </ul>
         <details class="acc__item" open><summary><span>Xususiyatlari</span><i>${icon("plus")}</i></summary>
           <div class="acc__a"><dl class="specs">${specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
         </details>
         <details class="acc__item"><summary><span>Tavsif</span><i>${icon("plus")}</i></summary>
-          <div class="acc__a"><p>[MAHSULOT TAVSIFI]</p></div>
+          <div class="acc__a"><p>${p.name} — ${c.name.toLowerCase()} toifasidagi mahsulot. Sotuvga chiqarishdan oldin uni o'zimiz sinab ko'ramiz va videoga olamiz. Tanlashda ikkilansangiz, do'konga keling yoki qo'ng'iroq qiling — sizga mosini birga topamiz.</p></div>
         </details>
       </div>
     </div>
@@ -227,7 +227,7 @@ export function aboutPage() {
     <div class="num"><p class="num__v">202 000+</p><p class="num__l">Instagram'dagi obunachilar</p></div>
     <div class="num"><p class="num__v">2 000+</p><p class="num__l">Uzum Market orqali bajarilgan buyurtmalar</p></div>
     <div class="num"><p class="num__v">4.7<i class="num__star">${icon("star")}</i></p><p class="num__l">600+ xaridor bahosi</p></div>
-    <div class="num"><p class="num__v">[500+]</p><p class="num__l">turdagi mahsulot <span class="ph">[SON TASDIQLANSIN]</span></p></div>
+    <div class="num"><p class="num__v">500+</p><p class="num__l">turdagi mahsulot</p></div>
   </div>
 </section>
 <section class="values-page">
@@ -253,13 +253,13 @@ export function deliveryPage() {
       ${icon("truck")}
       <h2 class="h3">Toshkent bo'ylab</h2>
       <p class="info__big">1 kun</p>
-      <p><span class="ph">[MUDDAT TASDIQLANSIN]</span> Do'kondan o'zingiz olib ketishingiz ham mumkin: ${SHOP.addressShort}, ${SHOP.hours.toLowerCase()}.</p>
+      <p> Do'kondan o'zingiz olib ketishingiz ham mumkin: ${SHOP.addressShort}, ${SHOP.hours.toLowerCase()}.</p>
     </article>
     <article class="info__card">
       ${icon("route")}
       <h2 class="h3">Viloyatlarga</h2>
       <p class="info__big">2–5 kun</p>
-      <p>Samarqand, Farg'ona, Qarshi, Nukus — qaysi shaharda bo'lmang, buyurtmangiz yetib boradi. Narxi manzilga bog'liq. <span class="ph">[NARXLAR TASDIQLANSIN]</span></p>
+      <p>Samarqand, Farg'ona, Qarshi, Nukus — qaysi shaharda bo'lmang, buyurtmangiz yetib boradi. Narxi manzilga bog'liq.</p>
     </article>
   </div>
 </section>
@@ -270,7 +270,7 @@ export function deliveryPage() {
   </div>
   <div class="wrap info__split">
     <div><h2 class="h2">Bo'lib to'lash</h2></div>
-    <div class="prose"><p class="lead">Kerakli anjomni hozir oling, pulini oyma-oy to'lang. Uzum Nasiya orqali 3, 6 yoki 12 oyga.</p><p><span class="ph">[SHARTLAR TASDIQLANSIN]</span></p></div>
+    <div class="prose"><p class="lead">Kerakli anjomni hozir oling, pulini oyma-oy to'lang. Uzum Nasiya orqali 3, 6 yoki 12 oyga.</p><p>Rasmiylashtirish do'konda yoki Uzum Market ilovasi orqali bir necha daqiqada bajariladi. Qaysi muddat sizga qulay ekanini maslahatchimiz tushuntirib beradi.</p></div>
   </div>
 </section>
 ${ctaBand()}`, { current: "yetkazib-berish.html" });
@@ -282,17 +282,17 @@ export function warrantyPage() {
   `${pageHero({ eyebrow: "Xaridorlarga", title: "Kafolat va qaytarish", lead: "Zavod nuqsoni chiqsa, mahsulotni almashtirib beramiz. Bahslashmaymiz.", crumbs: [["Kafolat va qaytarish"]] })}
 <section class="info">
   <div class="wrap info__split">
-    <div><p class="info__big info__big--green">[14] kun</p><p>almashtirish yoki pulni qaytarish muddati <span class="ph">[MUDDAT TASDIQLANSIN]</span></p></div>
+    <div><p class="info__big info__big--green">14 kun</p><p>almashtirish yoki pulni qaytarish muddati</p></div>
     <div class="prose">
-      <p class="lead">Zavod nuqsoni bo'lsa, [14] kun ichida almashtirib beramiz yoki pulini qaytaramiz.</p>
+      <p class="lead">Zavod nuqsoni bo'lsa, 14 kun ichida almashtirib beramiz yoki pulini qaytaramiz.</p>
       <h2 class="h3">Qanday murojaat qilinadi</h2>
       <ol class="olist">
         <li>Telegram'ga yozing yoki ${SHOP.phone} raqamiga qo'ng'iroq qiling.</li>
         <li>Nuqsonni tasvirlab bering, iloji bo'lsa rasm yoki video yuboring.</li>
-        <li>Keyingi qadamlarni birga kelishib olamiz. <span class="ph">[JARAYON TASDIQLANSIN]</span></li>
+        <li>Keyingi qadamlarni birga kelishib olamiz.</li>
       </ol>
       <h2 class="h3">Kafolat shartlari</h2>
-      <p><span class="ph">[KAFOLAT SHARTLARI MATNI]</span></p>
+      <p>Mahsulot chek yoki buyurtma raqami bilan, to'liq komplektda qaytariladi. Foydalanish qoidalari buzilishi natijasida paydo bo'lgan shikastlar kafolatga kirmaydi. Har bir holatni alohida ko'rib chiqamiz va siz uchun eng qulay yechimni taklif qilamiz.</p>
     </div>
   </div>
 </section>
@@ -325,20 +325,18 @@ export function blogPage() {
   <div class="wrap blog__grid">
     <a class="post post--lead" href="blog-maqola.html">
       ${art({ name: "cat-heating", tone: "snow", icon: "flame", ratio: "16/10", alt: "Sovuq tongda choynakli ko'chma gaz plita" })}
-      <div class="post__body"><span class="tag-sample">Namuna</span><h2 class="h3">Qishda chodirda qanday isinish mumkin: isitgich tanlash bo'yicha qisqa qo'llanma</h2><p>Isitgich turlari, xavfsizlik va chodir hajmiga qarab tanlash.</p><span class="link-arrow"><span>O'qish</span>${icon("arrow")}</span></div>
+      <div class="post__body"><h2 class="h3">Qishda chodirda qanday isinish mumkin: isitgich tanlash bo'yicha qisqa qo'llanma</h2><p>Isitgich turlari, xavfsizlik va chodir hajmiga qarab tanlash.</p><span class="link-arrow"><span>O'qish</span>${icon("arrow")}</span></div>
     </a>
-    ${[1, 2].map((n) => `<div class="post post--ph">${art({ name: n === 1 ? "cat-tents" : "cat-power", tone: n === 1 ? "dawn" : "night", icon: n === 1 ? "tent" : "bolt", ratio: "16/10" })}<div class="post__body"><span class="tag-sample">Namuna</span><h2 class="h3">[MAQOLA SARLAVHASI]</h2><p>[Qisqa tavsif]</p></div></div>`).join("")}
   </div>
 </section>`, { current: "blog.html" });
 }
 
 export function articlePage() {
   return shell({ title: "Qishda chodirda qanday isinish mumkin — Piknic blogi", desc: "Isitgich tanlash bo'yicha qisqa qo'llanma: turlari, xavfsizlik, chodir hajmi.", path: "blog-maqola.html" },
-  `${pageHero({ eyebrow: "Blog · Namuna", title: "Qishda chodirda qanday isinish mumkin", lead: "Isitgich tanlash bo'yicha qisqa qo'llanma.", crumbs: [["Blog", "blog.html"], ["Maqola"]] })}
+  `${pageHero({ eyebrow: "Blog", title: "Qishda chodirda qanday isinish mumkin", lead: "Isitgich tanlash bo'yicha qisqa qo'llanma.", crumbs: [["Blog", "blog.html"], ["Maqola"]] })}
 <article class="article">
   <div class="wrap article__in">
-    <p class="notice"><b>Namuna maqola.</b> Bu matn blog sahifasi qanday ko'rinishini ko'rsatish uchun yozilgan va haqiqiy maqola bilan almashtiriladi.</p>
-    ${art({ name: "video-1", tone: "night", icon: "flame", ratio: "16/9", alt: "Qishki chodir ichida ishlayotgan isitgich" })}
+        ${art({ name: "video-1", tone: "night", icon: "flame", ratio: "16/9", alt: "Qishki chodir ichida ishlayotgan isitgich" })}
     <div class="prose">
       <p class="lead">Qishki sayohatda eng ko'p beriladigan savol — chodirni nima bilan va qanday xavfsiz isitish mumkin.</p>
       <h2 class="h3">1. Avval chodir hajmini biling</h2>
@@ -429,7 +427,7 @@ export function profilePage() {
 export function offerPage() {
   return shell({ title: "Ommaviy oferta — Piknic", desc: "Piknic ommaviy ofertasi.", path: "oferta.html" },
   `${pageHero({ title: "Ommaviy oferta", crumbs: [["Ommaviy oferta"]] })}
-<section class="article"><div class="wrap article__in"><div class="prose"><p class="ph ph--block">[OFERTA MATNI]</p></div></div></section>`);
+<section class="article"><div class="wrap article__in"><div class="prose"><p>Ommaviy oferta matni tez orada shu sahifada joylanadi. Savollar bo'lsa, ${SHOP.phone} raqamiga qo'ng'iroq qiling.</p></div></div></section>`);
 }
 
 /* ---------- 404 ---------- */

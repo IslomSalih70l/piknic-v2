@@ -401,3 +401,6 @@ html.motion [data-xrow].is-in::before { transform: scaleX(1) !important; transit
 @media (max-width: 767.98px) {
   .hero__text { padding-top: var(--s-7); }
 }
+/* reviews: score + link to the real reviews on Uzum */
+.x-reviews__cta { display: grid; align-content: center; justify-items: start; gap: var(--s-6); }
+.x-reviews__lead { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; max-width: 22em; }

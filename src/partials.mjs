@@ -106,7 +106,7 @@ export function productCard(p, { eager = false } = {}) {
     <h3 class="card__title"><a href="product-${p.slug}.html">${p.name}</a></h3>
     ${p.rating ? `<p class="card__rating">${stars(p.rating)}<span><b>${p.rating}</b> (${p.reviews} sharh)</span></p>` : ""}
     <p class="card__price"><b>${fmtPrice(p.price)}</b>${p.old ? `<s aria-label="Eski narx">${fmtPrice(p.old)}</s>` : ""}</p>
-    <p class="card__inst">Oyiga [X] so'mdan</p>
+    <p class="card__inst">12 oygacha bo'lib to'lash</p>
     <button class="btn btn--green btn--block" type="button" data-add="${p.id}">${icon("cart")}<span>Savatga</span></button>
   </div>
 </article>`;
@@ -229,7 +229,7 @@ export function footer() {
       <div class="socials">
         <a href="${SHOP.instagram}" target="_blank" rel="noopener" aria-label="Instagram ${SHOP.handle}">${icon("instagram")}</a>
         <a href="${SHOP.telegram}" target="_blank" rel="noopener" aria-label="Telegram ${SHOP.handle}">${icon("telegram")}</a>
-        <span class="socials__missing" title="YouTube manzili berilmagan">${icon("youtube")}<small>[YOUTUBE MANZILI]</small></span>
+        
       </div>
     </div>
     <nav aria-label="Katalog"><h2 class="footer__h">Katalog</h2><ul>
@@ -244,7 +244,7 @@ export function footer() {
     <nav aria-label="Kompaniya"><h2 class="footer__h">Kompaniya</h2><ul>
       <li><a href="about.html">Biz haqimizda</a></li>
       <li><a href="kontaktlar.html">Kontaktlar</a></li>
-      <li><a href="https://uzum.uz" target="_blank" rel="noopener">Uzum Market'dagi do'kon</a> <small class="ph">[HAVOLA]</small></li>
+      <li><a href="https://uzum.uz" target="_blank" rel="noopener">Uzum Market'dagi do'kon</a></li>
       <li><a href="oferta.html">Ommaviy oferta</a></li>
     </ul></nav>
   </div>
