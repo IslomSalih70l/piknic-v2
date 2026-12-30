@@ -138,7 +138,7 @@ export function head({ title, desc, path = "index.html", preload = false, schema
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${SHOP.url}/${path === "index.html" ? "" : path}">
 <meta property="og:image" content="${SHOP.url}/images/hero-wide.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231F5A32'/%3E%3Cpath d='M5 22 12 12l4 5 3-3 8 8Z' fill='%23F6F4EE'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%231F5A32%27/%3E%3Cpath d=%27M5 22 12 12l4 5 3-3 8 8Z%27 fill=%27%23F6F4EE%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap">

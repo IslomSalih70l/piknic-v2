@@ -508,7 +508,7 @@
     if (sp) {
       var len = sp.getTotalLength();
       gsap.fromTo(sp, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: "[data-steps]", start: "top 80%", end: "bottom 60%", scrub: true } });
-      gsap.from(".step__dot", { scale: 0, duration: .6, stagger: .25, ease: "back.out(2)", scrollTrigger: { trigger: "[data-steps]", start: "top 60%", once: true } });
+      if (document.querySelector(".step__dot")) gsap.from(".step__dot", { scale: 0, duration: .6, stagger: .25, ease: "back.out(2)", scrollTrigger: { trigger: "[data-steps]", start: "top 60%", once: true } });
     }
 
     /* Magnetic main buttons — mouse only */
